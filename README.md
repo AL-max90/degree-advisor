@@ -1,17 +1,29 @@
 # Degree Advisor
-Students struggle to choose courses because of prerequisites, credit limits and clashes. This CLI lists eligible courses and plans the remaining semesters.
 
-Stack: Python, NetworkX, OR-Tools, pytest.
+## Problem
+Students find it hard to plan courses around prerequisites, credit limits, class times and semester offerings. This tool plans the remaining semesters.
 
-## Setup (Windows)
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -r requirements.txt
+## Features
+- Checks for unknown and circular prerequisites
+- Handles Fall and Spring course offerings
+- Limits credits and avoids time clashes
+- Plans semesters with A* and compares with a greedy baseline
 
-## Run
-    python src/main.py
-    python -m pytest
-    python src/evaluate.py
+## AI topics
+- Logic and rules: `src/rules.py`
+- Constraint satisfaction: `src/csp.py`
+- Informed search (A*): `src/search.py`
+
+## Tech stack
+Python, NetworkX, OR-Tools, pytest
+
+## Install and run
+```
+python -m pip install -r requirements.txt
+python src/main.py
+python src/evaluate.py
+python -m pytest
+```
 
 ## Tools explored
 - NetworkX: checks for circular prerequisites. Limitation: it does not plan semesters.
