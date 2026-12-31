@@ -1,24 +1,15 @@
-# Flow and architecture
-```mermaid
-flowchart TD
-  A[courses.csv] --> B[rules.py: load, check, eligibility]
-  U[Student input] --> M[main.py: agent]
-  B --> M
-  M --> S[search.py: A*] --> C[csp.py: valid semesters]
-  M --> G[baseline.py] --> C
-  M --> O[solver_check.py: OR-Tools]
-  M --> R[Plans and explanations]
-```
-## Course concept map
-| Concept | File |
-|---|---|
-| Agents / PEAS | main.py |
-| Logic and rules | rules.py |
-| CSP | csp.py |
-| Informed search (A*) | search.py |
+# Flow
+1. `rules.py` loads `data/courses.csv` and checks prerequisites.
+2. `main.py` takes the student's input.
+3. `rules.py` finds eligible courses for the season.
+4. `csp.py` builds valid course sets for one semester.
+5. `search.py` uses A* to find the full plan.
+6. `main.py` shows the plan.
 
-## PEAS
-- Performance: fewest semesters, no clashes, limits respected.
-- Environment: course list and student record (static, fully observed, deterministic).
-- Actuators: printed advice and plan.
-- Sensors: typed passed courses and credit limit.
+`evaluate.py` compares A* with `baseline.py`.
+
+## Agent description (PEAS)
+- **Performance:** fewest semesters, with prerequisites, offerings, credit limit and class times respected.
+- **Environment:** the courses in the CSV and the student's record. It is fully observable, deterministic, sequential, static, discrete and single-agent.
+- **Actuators:** the text output showing the semester plan.
+- **Sensors:** keyboard input (passed courses, credit limit, next season) and the CSV file.

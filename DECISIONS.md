@@ -1,8 +1,7 @@
 # Decisions
-| Decision | Why | Alternative / trade-off |
-|---|---|---|
-| CLI | Simple to demo | GUI: more work |
-| CSV data | Easy to edit | Database: unnecessary at this size |
-| Own backtracking CSP | Explainable | OR-Tools only used as a cross-check |
-| A* with admissible heuristic | Fewest semesters | Greedy: simpler but can be longer |
-| Only maximal course sets | Smaller search; taking more never delays graduation here | Does not balance workload |
+- **A* search:** plans in as few semesters as possible. Alternative: greedy, which is simpler but may need more semesters. Trade-off: A* explores more states.
+- **Heuristic:** the larger of the credit bound and the longest prerequisite chain. Neither overestimates.
+- **CSP rules:** each semester must meet the credit limit and have no time clash.
+- **CSV data:** easy to edit, but less robust than a database.
+- **NetworkX:** used to detect circular prerequisites.
+- **OR-Tools:** used to cross-check the one-semester credit load.
