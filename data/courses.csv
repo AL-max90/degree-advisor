@@ -1,8 +1,31 @@
-code,name,credits,prereq,day,time
-EN101,English,3,,Mon,09:00
-MT101,Calculus,3,,Tue,09:00
-CS101,Programming,3,,Mon,09:00
-CS102,OOP,3,CS101,Tue,09:00
-CS201,Data Structures,3,CS102,Mon,11:00
-CS301,Algorithms,3,CS201;MT101,Wed,09:00
-CS401,Artificial Intelligence,3,CS301,Thu,09:00
+code,name,credits,prereq,day,time,offered
+EN101,English,3,,Mon,09:00,
+MT101,Calculus,3,,Tue,09:00,
+CS101,Programming,3,,Wed,09:00,
+PH101,Physics,3,,Thu,09:00,
+IS101,Islamic Studies,2,,Fri,09:00,
+PK101,Pakistan Studies,2,,Mon,11:00,
+CS102,OOP,3,CS101,Tue,11:00,
+MT102,Linear Algebra,3,MT101,Wed,11:00,
+MT103,Discrete Math,3,MT101,Thu,11:00,
+EN102,Technical Writing,3,EN101,Fri,11:00,
+EE101,Digital Logic,3,PH101,Mon,14:00,
+CS201,Data Structures,3,CS102,Tue,14:00,
+MT201,Probability,3,MT101,Wed,14:00,
+CS202,Computer Organization,3,EE101,Thu,14:00,Fall
+CS203,Database Systems,3,CS102,Fri,14:00,
+CS301,Algorithms,3,CS201;MT103,Mon,09:00,Fall
+CS302,Operating Systems,3,CS201;CS202,Tue,09:00,Spring
+CS303,Software Engineering,3,CS201,Wed,09:00,
+CS304,Computer Networks,3,CS202,Thu,09:00,Fall
+CS305,Theory of Automata,3,MT103,Fri,09:00,Spring
+CS401,Artificial Intelligence,3,CS301;MT201,Mon,11:00,Spring
+CS402,Machine Learning,3,CS401;MT102,Tue,11:00,Fall
+CS403,Compiler Construction,3,CS305;CS201,Wed,11:00,Fall
+CS404,Information Security,3,CS304,Thu,11:00,Spring
+CS405,Web Engineering,3,CS203;CS303,Fri,11:00,
+CS406,Parallel Computing,3,CS302,Mon,14:00,Fall
+CS407,Data Mining,3,CS203;MT201,Tue,14:00,Spring
+CS490,Final Year Project I,3,CS303;CS301,Wed,14:00,Fall
+CS491,Final Year Project II,3,CS490,Thu,14:00,Spring
+MG101,Entrepreneurship,2,EN102,Fri,14:00,

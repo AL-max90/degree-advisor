@@ -4,7 +4,7 @@ import math
 from itertools import count
 
 from csp import valid_sets
-from rules import eligible
+from rules import SEASONS, eligible
 
 
 def heuristic(courses, passed, max_credits):
@@ -25,22 +25,29 @@ def heuristic(courses, passed, max_credits):
     return max(by_credits, max(chain(c) for c in left))
 
 
-def astar(courses, passed, max_credits):
+def astar(courses, passed, max_credits, first="Fall"):
     """Return (list of semesters, states explored), or (None, explored)."""
     start = frozenset(passed)
-    order = count()  # tie-breaker for the priority queue
-    queue = [(heuristic(courses, start, max_credits), next(order), 0, start, [])]
-    best = {start: 0}
+    if any(courses[c]["credits"] > max_credits for c in courses if c not in start):
+        return None, 0  # a course can never fit
+    offset = SEASONS.index(first)
+    order = count()  # tie-breaker: prefer deeper plans when f is equal
+    queue = [(heuristic(courses, start, max_credits), 0, next(order), start, [])]
+    best = {(start, offset): 0}
     explored = 0
     while queue:
-        _, _, g, done, plan = heapq.heappop(queue)
+        _, neg_g, _, done, plan = heapq.heappop(queue)
+        g = -neg_g
         explored += 1
         if all(c in done for c in courses):
             return plan, explored
-        for term in valid_sets(courses, eligible(courses, done), max_credits):
+        season = SEASONS[(g + offset) % 2]
+        options = eligible(courses, done, season)
+        for term in valid_sets(courses, options, max_credits) or [[]]:
             new = done | set(term)
-            if g + 1 < best.get(new, math.inf):
-                best[new] = g + 1
+            key = (new, (g + 1 + offset) % 2)
+            if g + 1 < best.get(key, math.inf):
+                best[key] = g + 1
                 f = g + 1 + heuristic(courses, new, max_credits)
-                heapq.heappush(queue, (f, next(order), g + 1, new, plan + [term]))
+                heapq.heappush(queue, (f, -(g + 1), next(order), new, plan + [term]))
     return None, explored

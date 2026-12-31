@@ -5,6 +5,7 @@ from pathlib import Path
 import networkx as nx
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "courses.csv"
+SEASONS = ("Fall", "Spring")
 
 
 def load_courses(path=DATA):
@@ -41,6 +42,8 @@ def missing(courses, code, passed):
     return [p for p in courses[code]["prereq"] if p not in passed]
 
 
-def eligible(courses, passed):
-    """RULE: not yet passed AND every prerequisite passed."""
-    return [c for c in courses if c not in passed and not missing(courses, c, passed)]
+def eligible(courses, passed, season=None):
+    """RULE: not passed, prerequisites passed, and offered this season."""
+    return [c for c in courses
+            if c not in passed and not missing(courses, c, passed)
+            and (season is None or courses[c].get("offered") in (None, "", season))]

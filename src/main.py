@@ -1,6 +1,6 @@
 """Degree Advisor agent: perceive (input), decide (rules, CSP, A*), act (advise)."""
 from baseline import greedy
-from rules import eligible, load_courses, missing
+from rules import SEASONS, eligible, load_courses, missing
 from search import astar
 from solver_check import best_credits
 
@@ -10,7 +10,7 @@ def show(courses, plan):
         print("  No plan possible with this credit limit.")
         return
     for i, term in enumerate(plan, 1):
-        names = ", ".join(f"{c} {courses[c]['name']}" for c in term)
+        names = ", ".join(f"{c} {courses[c]['name']}" for c in term) or "no course offered"
         print(f"  Semester {i}: {names}")
 
 
@@ -32,15 +32,21 @@ def main():
         print("Please enter a number.")
         return
 
-    print("\nEligible now:", ", ".join(eligible(courses, passed)) or "none")
+    season = input("Next semester (Fall/Spring): ").strip().title()
+    if season not in SEASONS:
+        print("Please type Fall or Spring.")
+        return
+
+    now = eligible(courses, passed, season)
+    print("\nEligible now:", ", ".join(now) or "none")
     for c in courses:
         if c not in passed and missing(courses, c, passed):
             print(f"  {c} blocked: needs {', '.join(missing(courses, c, passed))}")
     print("Best possible credits this semester (OR-Tools):",
-          best_credits(courses, eligible(courses, passed), limit))
+          best_credits(courses, now, limit))
 
-    plan, explored = astar(courses, passed, limit)
-    base = greedy(courses, passed, limit)
+    plan, explored = astar(courses, passed, limit, season)
+    base = greedy(courses, passed, limit, season)
     print(f"\nA* plan ({explored} states explored):")
     show(courses, plan)
     print("\nBaseline plan:")
