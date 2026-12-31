@@ -1,0 +1,8 @@
+code,name,credits,prereq,day,time
+EN101,English,3,,Mon,09:00
+MT101,Calculus,3,,Tue,09:00
+CS101,Programming,3,,Mon,09:00
+CS102,OOP,3,CS101,Tue,09:00
+CS201,Data Structures,3,CS102,Mon,11:00
+CS301,Algorithms,3,CS201;MT101,Wed,09:00
+CS401,Artificial Intelligence,3,CS301,Thu,09:00
