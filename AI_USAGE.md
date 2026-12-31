@@ -1,7 +1,17 @@
 # AI Usage
-- Tool: Claude.
-- Prompts: step-by-step guidance for the project;
-- I used Claude for guidance and to generate the first version of the code, tests and documents. I am studying, testing and improving it.
-- Claude wrote the initial code, tests and documents.
-- Challenges: PowerShell blocked venv activation; folders were created as files.
-- Our validation and corrections: TO BE FILLED BY THE TEAM.
+## Tools
+Claude, for code, debugging and documentation. (Add any other AI tool you used.)
+
+## Representative prompts
+- "tell me what's next after test_advisor.py"
+- "when I run python -m pytest, it gives me an error" (shared the output)
+- "In FLOW.md, I have to write what are actuators and environment"
+- - I used Claude for guidance and to generate the first version of the code, tests and documents. I am studying, testing and improving it.
+
+
+## Challenge
+Tests failed with `ValueError: invalid literal for int()` because `courses.csv` had a repeated header line. Replacing the file contents fixed it.
+
+## Validation
+Ran `python -m pytest`, `src/main.py` and `src/evaluate.py`, and checked the outputs.
+

@@ -1,8 +1,14 @@
 # Reflection
+## Challenges
+A small data error in the CSV stopped all the tests.
+
 ## Limitations
-- Small made-up data; one time slot per course; all courses offered every semester.
-- Assumes every course taken is passed. No minimum credits or electives.
-## Lessons learned
-TO BE WRITTEN BY THE TEAM.
+- Assumes every planned course is passed.
+- Uses a small, made-up course list.
+- Each course has only one time slot.
+
+## Lessons
+Testing and checking input data are important.
+
 ## Future work
-Real course data, electives, semester availability, workload balancing.
+Handle failure probability, multiple sections and a simple interface.
