@@ -12,3 +12,7 @@ Stack: Python, NetworkX, OR-Tools, pytest.
     python src/main.py
     python -m pytest
     python src/evaluate.py
+
+## Tools explored
+- NetworkX: checks for circular prerequisites. Limitation: it does not plan semesters.
+- OR-Tools: checks the best credit load for one semester. Limitation: it is not used for the full plan.
